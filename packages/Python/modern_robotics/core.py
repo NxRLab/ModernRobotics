@@ -394,7 +394,8 @@ def MatrixLog6(T):
                            [T[0][3], T[1][3], T[2][3]]],
                      [[0, 0, 0, 0]]]
     else:
-        theta = np.arccos((np.trace(R) - 1) / 2.0)
+        cos_theta = (np.trace(R) - 1) / 2.0
+        theta = np.arccos(np.clip(cos_theta, -1.0, 1.0))
         return np.r_[np.c_[omgmat,
                            np.dot(np.eye(3) - omgmat / 2.0 \
                            + (1.0 / theta - 1.0 / np.tan(theta / 2.0) / 2) \
